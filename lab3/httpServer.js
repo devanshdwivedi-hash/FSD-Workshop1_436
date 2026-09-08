@@ -43,6 +43,14 @@ const server=http.createServer((req,res)=>{
             return res.end("User Not found ") ;
         }
         res.end(JSON.stringify(user));
+    }else if(url.startsWith ("/delete/") && method == "DELETE"){
+        const id= url.split("/")[2];
+        const index = userData.findIndex((u) => u.id == id)
+         if(index==-1){
+                res.end("Data not found");
+            }
+            userData.splice(index,1)
+            res.end("data delete successfully")
     }
 })
 server.listen(3000,()=>{
