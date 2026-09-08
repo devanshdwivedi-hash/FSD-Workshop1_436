@@ -46,5 +46,5 @@ const server=http.createServer((req,res)=>{
     }
 })
 server.listen(4000,()=>{
-    console.log("Server is running on port number 2000");
+    console.log("Server is running on port number 4000");
 })
