@@ -1,56 +1,53 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
 
-const usersignup = ({ onSubmit }) => {
-  const [form, setForm] = useState({ name: '', email: '', password: '' })
-  const [error, setError] = useState('')
-  const [done, setDone] = useState(false)
+export default function Login() {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
 
-  const handleChange = (e) =>
-    setForm({ ...form, [e.target.name]: e.target.value })
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setError('')
-
-    if (!form.name || !form.email || !form.password) {
-      return setError('Fill in all fields.')
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      return setError('Enter a valid email address.')
-    }
-    if (form.password.length < 8) {
-      return setError('Password must be at least 8 characters.')
-    }
-
-    try {
-      if (onSubmit) await onSubmit(form)
-      setDone(true)
-    } catch (err) {
-      setError(err.message || 'Something went wrong. Try again.')
-    }
-  }
-
-  if (done) return <p>Account created. Welcome, {form.name}!</p>
+    alert(`Attempting login for: ${username}`);
+  };
 
   return (
-    <form onSubmit={handleSubmit} style={styles.form}>
-      <h2>Sign up</h2>
+    <div style={{ maxWidth: '300px', margin: '40px auto', padding: '20px', border: '1px solid #ccc' }}>
+      <h2>Login</h2>
+      <form onSubmit={handleSubmit}>
+        
+        <div style={{ marginBottom: '15px' }}>
+          <label htmlFor="username" style={{ display: 'block', marginBottom: '5px' }}>
+            Username
+          </label>
+          <input
+            type="text"
+            id="username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            style={{ width: '100%', padding: '8px' }}
+            required
+          />
+        </div>
 
-      <input name="name" placeholder="Full name" value={form.name} onChange={handleChange} style={styles.input} />
-      <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} style={styles.input} />
-      <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} style={styles.input} />
+        <div style={{ marginBottom: '15px' }}>
+          <label htmlFor="password" style={{ display: 'block', marginBottom: '5px' }}>
+            Password
+          </label>
+          <input
+            type="password"
+            id="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            style={{ width: '100%', padding: '8px' }}
+            required
+          />
+        </div>
 
-      {error && <p style={{ color: 'crimson', margin: 0 }}>{error}</p>}
-
-      <button type="submit" style={styles.button}>Create account</button>
-    </form>
-  )
+        <button type="submit" style={{ width: '100%', padding: '10px' }}>
+          Submit
+        </button>
+        
+      </form>
+    </div>
+  );
 }
-
-const styles = {
-  form: { display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 320, margin: '40px auto', fontFamily: 'sans-serif' },
-  input: { padding: 10, fontSize: 16, border: '1px solid #ccc', borderRadius: 6 },
-  button: { padding: 10, fontSize: 16, border: 0, borderRadius: 6, background: '#2b50e6', color: '#fff', cursor: 'pointer' },
-}
-
-export default usersignup
